@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop — Mother India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="shop">
+  <div id="site-header"></div>
+
+  <main class="container">
+    <div class="page-hero">
+      <h1 class="page-title" id="shop-title">The Shop</h1>
+      <p>Puja essentials, murtis, incense, herbal care, groceries and festive goods.</p>
+    </div>
+
+    <div class="shop-layout">
+      <aside class="filters">
+        <div>
+          <label class="sr-only" for="search">Search products</label>
+          <input class="field" id="search" type="search" placeholder="Search diya, incense, saffron…">
+        </div>
+        <div>
+          <h3>Categories</h3>
+          <div class="filter-list" id="cat-list"></div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="toolbar">
+          <span class="result-count" id="result-count"></span>
+          <select class="field" id="sort" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to high</option>
+            <option value="price-desc">Price: High to low</option>
+            <option value="name">Name: A–Z</option>
+          </select>
+        </div>
+        <div class="product-grid" id="shop-grid"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(location.search);
+      const state = { cat: params.get("cat") || "all", q: params.get("q") || "", sort: "featured" };
+      const grid = document.getElementById("shop-grid");
+      const catList = document.getElementById("cat-list");
+      const search = document.getElementById("search");
+      search.value = state.q;
+
+      function renderCats() {
+        const all = [{ id: "all", name: "All products", icon: "✨" }, ...CATEGORIES];
+        catList.innerHTML = all.map((c) => {
+          const n = c.id === "all" ? PRODUCTS.length : PRODUCTS.filter((p) => p.cat === c.id).length;
+          return `<button class="${state.cat === c.id ? "active" : ""}" data-cat="${c.id}"><span>${c.icon} ${c.name}</span><span class="count">${n}</span></button>`;
+        }).join("");
+        catList.querySelectorAll("button").forEach((b) => (b.onclick = () => {
+          state.cat = b.dataset.cat;
+          const url = new URL(location);
+          state.cat === "all" ? url.searchParams.delete("cat") : url.searchParams.set("cat", state.cat);
+          history.replaceState(null, "", url);
+          render();
+        }));
+      }
+
+      function render() {
+        renderCats();
+        document.getElementById("shop-title").textContent = state.cat === "all" ? "The Shop" : categoryName(state.cat);
+        const q = state.q.trim().toLowerCase();
+        let list = PRODUCTS.filter((p) =>
+          (state.cat === "all" || p.cat === state.cat) &&
+          (!q || (p.name + " " + p.desc + " " + categoryName(p.cat)).toLowerCase().includes(q)));
+        const sorters = {
+          featured: (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0),
+          "price-asc": (a, b) => a.price - b.price,
+          "price-desc": (a, b) => b.price - a.price,
+          name: (a, b) => a.name.localeCompare(b.name),
+        };
+        list = [...list].sort(sorters[state.sort]);
+        document.getElementById("result-count").textContent = `${list.length} item${list.length === 1 ? "" : "s"}`;
+        grid.innerHTML = list.length
+          ? list.map(MI.productCard).join("")
+          : `<div class="empty" style="grid-column:1/-1"><div class="big">🔍</div><p>Nothing matches “${MI.esc(state.q)}”. Try another word or category.</p></div>`;
+        MI.bindProductGrid(grid);
+      }
+
+      search.addEventListener("input", () => { state.q = search.value; render(); });
+      document.getElementById("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+      render();
+    });
+  </script>
+</body>
+</html>

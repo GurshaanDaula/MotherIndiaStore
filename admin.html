@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Mother India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="admin" class="admin-body">
+  <header class="admin-header">
+    <div class="container">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="brand-mark" style="width:34px;height:34px;font-size:1.1rem">म</span>
+        <span class="brand-name">Mother India</span><span class="tag">ADMIN</span>
+      </div>
+      <a href="index.html">← Back to storefront</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-hero" style="padding-bottom:0">
+      <div class="section-head" style="margin:0">
+        <div>
+          <h1 class="page-title">Orders</h1>
+          <p class="muted" style="margin:6px 0 0">All purchases placed in this browser session. Data resets when the tab is closed.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-light btn-sm" id="seed">+ Generate sample orders</button>
+          <button class="btn btn-light btn-sm" id="export">Export CSV</button>
+          <button class="btn btn-light btn-sm" id="clear" style="color:var(--red)">Clear all</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="admin-grid">
+      <div class="table-wrap">
+        <div class="table-tools">
+          <input class="field" id="q" type="search" placeholder="Search order #, customer, email, product…">
+          <select class="field status-select" id="status-filter" style="flex:0">
+            <option value="">All statuses</option>
+          </select>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Delivery</th><th>Status</th><th class="num">Total</th></tr></thead>
+            <tbody id="orders"></tbody>
+          </table>
+        </div>
+      </div>
+      <aside>
+        <div class="side-card"><h3>Top products</h3><div id="top-products"></div></div>
+        <div class="side-card"><h3>Revenue by category</h3><div id="by-category"></div></div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

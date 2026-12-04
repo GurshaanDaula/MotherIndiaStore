@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Mother India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="checkout">
+  <div id="site-header"></div>
+
+  <main class="container" id="checkout-root">
+    <div class="page-hero">
+      <h1 class="page-title">Checkout</h1>
+    </div>
+    <div class="demo-banner">
+      <strong>Demo checkout.</strong> No payment is processed and nothing leaves your browser. Use the pre-filled test card — please don't enter real card details.
+    </div>
+
+    <form class="checkout-layout" id="checkout-form" novalidate>
+      <div>
+        <div class="panel">
+          <h2><span class="step-num">1</span> Contact</h2>
+          <div class="form-grid">
+            <label class="lbl full">Full name<input class="field" name="name" autocomplete="name" required><span class="err"></span></label>
+            <label class="lbl">Email<input class="field" name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+            <label class="lbl">Phone<input class="field" name="phone" type="tel" autocomplete="tel" placeholder="604-555-0123" required><span class="err"></span></label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="step-num">2</span> Delivery</h2>
+          <div class="radio-cards">
+            <label class="radio-card"><input type="radio" name="fulfilment" value="ship" checked>
+              <span><strong>Ship to me</strong><small>Canada-wide · free over $75</small></span></label>
+            <label class="radio-card"><input type="radio" name="fulfilment" value="pickup">
+              <span><strong>Pick up in store</strong><small>6647 Main St · free</small></span></label>
+          </div>
+          <div class="form-grid" id="address-fields" style="margin-top:16px">
+            <label class="lbl full">Street address<input class="field" name="street" autocomplete="street-address" required><span class="err"></span></label>
+            <label class="lbl">City<input class="field" name="city" autocomplete="address-level2" required><span class="err"></span></label>
+            <label class="lbl">Province
+              <select class="field" name="province" autocomplete="address-level1">
+                <option>BC</option><option>AB</option><option>SK</option><option>MB</option><option>ON</option><option>QC</option>
+                <option>NB</option><option>NS</option><option>PE</option><option>NL</option><option>YT</option><option>NT</option><option>NU</option>
+              </select><span class="err"></span></label>
+            <label class="lbl">Postal code<input class="field" name="postal" autocomplete="postal-code" placeholder="V5X 3H3" required><span class="err"></span></label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="step-num">3</span> Payment <small class="muted" style="font-weight:400">(pretend)</small></h2>
+          <div class="radio-cards" style="margin-bottom:16px">
+            <label class="radio-card"><input type="radio" name="payment" value="card" checked>
+              <span><strong>Test card</strong><small>Simulated approval</small></span></label>
+            <label class="radio-card"><input type="radio" name="payment" value="instore">
+              <span><strong>Pay at pickup</strong><small>Cash, debit or card in store</small></span></label>
+          </div>
+          <div class="form-grid" id="card-fields">
+            <label class="lbl full">Card number<input class="field" name="card" inputmode="numeric" value="4242 4242 4242 4242" autocomplete="off"><span class="err"></span></label>
+            <label class="lbl">Expiry<input class="field" name="exp" value="12/29" placeholder="MM/YY" autocomplete="off"><span class="err"></span></label>
+            <label class="lbl">CVC<input class="field" name="cvc" value="123" inputmode="numeric" autocomplete="off"><span class="err"></span></label>
+          </div>
+          <label class="lbl full" style="margin-top:14px">Order notes (optional)<textarea class="field" name="notes" rows="2" placeholder="e.g. Puja on Saturday — please gift wrap the diya"></textarea></label>
+        </div>
+      </div>
+
+      <aside class="panel summary">
+        <h2>Order summary</h2>
+        <div id="summary-lines"></div>
+        <div class="totals" id="summary-totals"></div>
+        <button class="btn btn-primary btn-block" style="margin-top:18px" id="place-order" type="submit">Place order</button>
+        <a class="btn btn-light btn-block btn-sm" style="margin-top:8px" href="shop.html">← Keep shopping</a>
+      </aside>
+    </form>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

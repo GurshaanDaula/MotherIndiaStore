@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mother India — Punjabi Market, Vancouver</title>
+  <meta name="description" content="Puja supplies, deities, incense, herbal goods and festive essentials from Vancouver's Punjabi Market since the early 1970s.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero" style="padding:0">
+      <div class="container">
+        <div>
+          <span class="eyebrow">Est. early 1970s · 6647 Main St</span>
+          <h1>Five decades of <em>tradition,</em> on Main Street.</h1>
+          <p class="lead">Puja supplies, deity murtis, incense, herbal remedies and festive essentials — the heart of Vancouver's Punjabi Market, now a click away.</p>
+          <div class="hero-actions">
+            <a class="btn btn-saffron" href="shop.html">Shop the collection</a>
+            <a class="btn btn-ghost" href="shop.html?cat=festive">Diwali &amp; wedding</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>50+</strong>years serving BC</div>
+            <div><strong>30+</strong>curated essentials</div>
+            <div><strong>3</strong>generations of families</div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="mandala"></div>
+          <div class="hero-diya">🪔</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Shop by tradition</h2>
+            <p>Everything for the mandir at home, the kitchen and the celebration.</p>
+          </div>
+          <a class="link-arrow" href="shop.html">View all →</a>
+        </div>
+        <div class="cat-grid" id="cat-grid"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Outstanding pieces</h2>
+            <p>Customer favourites and hand-picked items from our shelves.</p>
+          </div>
+          <a class="link-arrow" href="shop.html">Browse the shop →</a>
+        </div>
+        <div class="product-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="container">
+        <div class="festival">
+          <div>
+            <span class="eyebrow">Festival season</span>
+            <h3>Ready for Diwali &amp; Navratri</h3>
+            <p>Clay diyas, marigold torans, rangoli colours, Lakshmi idols and sweets for gifting — everything to light up your home this season.</p>
+            <a class="btn btn-saffron" href="shop.html?cat=festive">Shop festive essentials</a>
+          </div>
+          <div class="festival-icons" aria-hidden="true">🪔 🌼 🎨 🍬 🪷 🥢</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="container heritage">
+        <div>
+          <span class="eyebrow" style="color:var(--saffron-dark)">Our story</span>
+          <blockquote>"A connection to heritage for generations of Canadian families."</blockquote>
+          <p>Mother India opened its doors in Vancouver's historic Punjabi Market in the early 1970s. For over fifty years we've supplied Hindu religious and puja items, deity statues, incense, traditional fragrances, herbal products and imported Indian goods to South Asian families across British Columbia.</p>
+          <p>Whether you're preparing for a wedding, a havan, Diwali or simply your daily aarti, our family is here to help you find exactly what you need.</p>
+        </div>
+        <div class="visit-card">
+          <h3>Visit the store</h3>
+          <dl>
+            <dt>Address</dt><dd>6647 Main St<br>Vancouver, BC V5X 3H3</dd>
+            <dt>Phone</dt><dd><a href="tel:6044306072">604-430-6072</a></dd>
+            <dt>Neighbourhood</dt><dd>Punjabi Market, South Vancouver</dd>
+            <dt>Pickup</dt><dd>Order online, pick up in store — free</dd>
+          </dl>
+          <a class="btn btn-primary" style="margin-top:20px" href="https://www.google.com/maps/search/?api=1&query=6647+Main+St+Vancouver+BC" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const counts = Object.fromEntries(CATEGORIES.map((c) => [c.id, PRODUCTS.filter((p) => p.cat === c.id).length]));
+      document.getElementById("cat-grid").innerHTML = CATEGORIES.map((c) => `
+        <a class="cat-tile" href="shop.html?cat=${c.id}">
+          <span class="icon">${c.icon}</span>
+          <span>${c.name}</span>
+        </a>`).join("");
+      const grid = document.getElementById("featured-grid");
+      grid.innerHTML = PRODUCTS.filter((p) => p.featured).slice(0, 8).map(MI.productCard).join("");
+      MI.bindProductGrid(grid);
+    });
+  </script>
+</body>
+</html>
